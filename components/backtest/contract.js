@@ -11,9 +11,10 @@
  *
  * Everything is attached to one global object, Backtest, so nothing here can
  * clash with the variables the pages already declare. Load it with a plain
- * <script> tag, before engine.js:
+ * <script> tag, before conditions.js and engine.js:
  *
  *     <script src="../components/backtest/contract.js"></script>
+ *     <script src="../components/backtest/conditions.js"></script>
  *     <script src="../components/backtest/engine.js"></script>
  *
  * It is a classic script (no type="module"), so the site keeps working when
@@ -223,11 +224,27 @@
         return errors;
     }
 
+    /**
+     * Checks one buy or sell condition list on its own, with the same rules
+     * validateSettings() uses. conditions.js uses it to reject incomplete
+     * conditions before evaluating them.
+     *
+     * @param {BacktestCondition[]} conditions
+     * @param {string} [groupLabel]  Start of each message, e.g. "Buy". Defaults to "List".
+     * @returns {string[]} One readable message per problem. Empty when the list is valid.
+     */
+    function validateConditionList(conditions, groupLabel) {
+        const errors = [];
+        validateConditions(conditions, groupLabel || "List", errors);
+        return errors;
+    }
+
     Backtest.WINDOWS = WINDOWS;
     Backtest.METRICS = METRICS;
     Backtest.OPERATORS = OPERATORS;
     Backtest.JOINS = JOINS;
     Backtest.validateSettings = validateSettings;
+    Backtest.validateConditions = validateConditionList;
 
     if (isNode) {
         module.exports = Backtest;
