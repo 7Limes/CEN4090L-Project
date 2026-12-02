@@ -11,10 +11,13 @@
  *
  * Everything is attached to one global object, Backtest, so nothing here can
  * clash with the variables the pages already declare. Load it with a plain
- * <script> tag, before conditions.js and engine.js:
+ * <script> tag, after geTax.js and before the rest of the engine:
  *
+ *     <script src="../components/geTax.js"></script>
  *     <script src="../components/backtest/contract.js"></script>
  *     <script src="../components/backtest/conditions.js"></script>
+ *     <script src="../components/backtest/history.js"></script>
+ *     <script src="../components/backtest/simulate.js"></script>
  *     <script src="../components/backtest/engine.js"></script>
  *
  * It is a classic script (no type="module"), so the site keeps working when
@@ -89,8 +92,9 @@
  * @property {number} winRate         winningTrades as a percentage of completedTrades. 0 when there are none.
  * @property {number} totalTax        All GE tax paid, in gp.
  * @property {number} buyAndHoldProfit
- *     Profit in gp from simply buying at the first step and selling at the
- *     last one with the same budget. The baseline a strategy should beat.
+ *     Profit in gp from simply buying at the first step with a buy price and
+ *     selling at the last step with a sell price, with the same budget, buy
+ *     caps and tax. The baseline a strategy should beat.
  * @property {number} buyAndHoldReturnPercent  buyAndHoldProfit as a percentage of startingBudget.
  * @property {number} openQuantity    Items still held at the end. 0 when everything was sold.
  * @property {number} unrealizedValue What the items still held are worth after tax, in gp. 0 when none.
