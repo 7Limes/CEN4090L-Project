@@ -57,6 +57,8 @@
     <script src="fonts/os-font.js"></script>
     <script>OsFont.compile();</script>
 
-    <script type="module" src="index.js"></script>        
+    <!-- geTax.js first: index.js uses its geTax() function -->
+    <script src="components/geTax.js"></script>
+    <script src="index.js"></script>
 </body>
 </html>

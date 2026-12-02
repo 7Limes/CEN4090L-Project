@@ -1,5 +1,3 @@
-import { geTax } from "./components/geTax.js";
-
 const searchInput = document.getElementById("item-search");
 const dataList = document.getElementById("item-datalist");
 const bestDealsList = document.getElementById("best-deals-list");

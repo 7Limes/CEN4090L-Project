@@ -20,14 +20,13 @@
  * described in contract.js. geTax is the shared tax function from
  * components/geTax.js (issue #109). It is only used by the "margin" metric,
  * so it can be left out when no condition uses margin. It is passed in rather
- * than imported because geTax.js is an ES module and this file is a classic
- * script.
+ * than read from the global, so this file can be tested on its own;
+ * engine.js passes the global geTax.
  *
- * Load order:
+ * Load order (the full list is at the top of engine.js):
  *
  *     <script src="../components/backtest/contract.js"></script>
  *     <script src="../components/backtest/conditions.js"></script>
- *     <script src="../components/backtest/engine.js"></script>
  *
  * Like contract.js, it is a classic script that can also be loaded in Node
  * with require(), so it can be unit tested without a browser.
