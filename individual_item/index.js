@@ -1,5 +1,3 @@
-import { geTax } from "../components/geTax.js";
-
 const API_BASE = "https://prices.runescape.wiki/api";
 const ICON_BASE = "https://oldschool.runescape.wiki/images/";
 
