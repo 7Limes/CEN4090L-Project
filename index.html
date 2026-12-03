@@ -33,6 +33,7 @@
         </main>
 
         <div class="home-panels">
+            <!-- Best Deals on the left, Mini Report on the right, centred as a pair -->
             <aside class="best-deals">
                 <h2 class="best-deals-title">Best Deals</h2>
                 <h3 class="best-deals-labels"><span>Item</span>
@@ -42,13 +43,12 @@
                 </ul>
             </aside>
 
-            <aside class="best-deals">
-                <h2 class="best-deals-title">Mini Reports</h2>
-                <h3 class="best-deals-labels"><span>Item</span>
-                <span>Summary</span></h3>
-                <ul id="mini-reports-list" class="best-deals-list">
-                    <li class="traded-item">Loading reports...</li>
-                </ul>
+            <!-- Mini Report: backtest of the #1 Best Deal (issue #110) -->
+            <aside class="best-deals mini-report" aria-live="polite">
+                <h2 class="best-deals-title">Mini Report</h2>
+                <div id="mini-report" class="mini-report-body">
+                    <p class="mini-report-status">Loading report...</p>
+                </div>
             </aside>
         </div>
     </div>
@@ -57,8 +57,14 @@
     <script src="fonts/os-font.js"></script>
     <script>OsFont.compile();</script>
 
-    <!-- geTax.js first: index.js uses its geTax() function -->
+    <!-- geTax.js first: index.js and the backtest engine use its geTax() function -->
     <script src="components/geTax.js"></script>
+    <!-- backtest engine, used by the Mini Report (load order from engine.js) -->
+    <script src="components/backtest/contract.js"></script>
+    <script src="components/backtest/conditions.js"></script>
+    <script src="components/backtest/history.js"></script>
+    <script src="components/backtest/simulate.js"></script>
+    <script src="components/backtest/engine.js"></script>
     <script src="index.js"></script>
 </body>
 </html>

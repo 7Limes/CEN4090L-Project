@@ -88,13 +88,22 @@ body {
     text-align: center;
 }
 
+/* Best Deals on the left, Mini Report on the right, the pair centred on the page */
 .home-panels {
     display: flex;
-    flex-direction: row;
     justify-content: center;
     align-items: stretch;
     gap: 32px;
     margin-top: 40px;
+}
+
+.best-deals {
+    grid-column: 2;
+}
+
+.home-panels > .mini-report {
+    grid-column: 3;
+    justify-self: start;
 }
 
 .best-deals {
@@ -138,11 +147,58 @@ body {
     border-bottom: 1px solid #4a3a28;
 }
 
-.traded-item.mini-report {
+.mini-report-body {
+    display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 4px;
+    flex: 1;
+    gap: 8px;
+}
+
+.mini-report-item {
+    font-size: 22px;
+    color: #c8b89a;
+}
+
+.mini-report-strategy,
+.mini-report-status {
+    margin: 0;
+    color: #c8b89a;
+    font-size: 15px;
+}
+
+.mini-report-stats {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    row-gap: 6px;
+    column-gap: 12px;
+    margin: 4px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid #4a3a28;
+}
+
+.mini-report-stats dt {
+    color: #c8b89a;
+}
+
+.mini-report-stats dd {
+    margin: 0;
+    text-align: right;
+}
+
+.mini-report-gain {
+    color: #5fd35f;
+}
+
+.mini-report-loss {
+    color: #ff6b6b;
+}
+
+.mini-report-verdict {
+    margin: auto 0 0;
+    padding-top: 8px;
+    border-top: 1px solid #4a3a28;
+    color: #d4af37;
 }
 
 .traded-item a {
