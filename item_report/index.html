@@ -10,6 +10,8 @@
 
     <link rel="stylesheet" type="text/css" href="../style.css"/>
     <link rel="stylesheet" type="text/css" href="./style.css"/>
+    <!-- HTML report output styles -->
+    <link rel="stylesheet" type="text/css" href="../report_out/report_out.css"/>
 </head>
 <body>
 
@@ -28,10 +30,26 @@
         <p>Loading report...</p>
     </div>
 
-    <!-- Save report button: saves the report to local storage (save_report.js) -->
+    <!-- Save report button: saves the report to local storage (save_report.js). Hidden until a backtest finishes -->
     <div class="report-button-container">
-        <a class="report-button" id="save-report-button" href="#">Save Report</a>
+        <a class="report-button" id="save-report-button" href="#" hidden>Save Report</a>
     </div>
+
+    <!-- Chart.js, for the price chart in the report -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+
+    <!-- Backtest engine (issue #107), in this order -->
+    <script src="../components/geTax.js"></script>
+    <script src="../components/backtest/contract.js"></script>
+    <script src="../components/backtest/conditions.js"></script>
+    <script src="../components/backtest/history.js"></script>
+    <script src="../components/backtest/simulate.js"></script>
+    <script src="../components/backtest/engine.js"></script>
+
+    <!-- HTML report output: turns a backtest result into the report -->
+    <script src="../report_out/format.js"></script>
+    <script src="../report_out/chart.js"></script>
+    <script src="../report_out/render.js"></script>
 
     <script src="./index.js"></script>
     <script src="./save_report.js"></script>
