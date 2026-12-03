@@ -1,0 +1,171 @@
+/*
+ * Report output styles (report_out/render.js and chart.js).
+ * Every class starts with "ro-" so nothing here clashes with the page's own styles.
+ * Colors and boxes match the item page: yellow values, gray labels, white borders.
+ */
+
+.ro-report {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 5px;
+}
+
+.ro-report h3 {
+    margin: 0 0 5px;
+    font-size: 24px;
+    color: yellow;
+}
+
+.ro-report h4 {
+    margin: 0 0 5px;
+    font-size: 20px;
+    color: #d4af37;
+}
+
+.ro-period {
+    text-align: center;
+    color: #c8b89a;
+}
+
+.ro-notice {
+    padding: 5px;
+    border: 2px solid #d4af37;
+    color: #d4af37;
+    text-align: center;
+}
+
+.ro-note {
+    color: #c8b89a;
+}
+
+/* Headline numbers, same boxes as the item page's stats row */
+.ro-stats {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ro-stat {
+    flex: 1;
+    min-width: 120px;
+    padding: 5px;
+    border: 2px solid white;
+    text-align: center;
+}
+
+.ro-report .ro-stat-value {
+    font-size: 24px;
+    color: yellow;
+    white-space: nowrap;
+}
+
+.ro-report .ro-stat-label {
+    font-size: 18px;
+    color: gray;
+}
+
+.ro-report .ro-positive {
+    color: #00FF00;
+}
+
+.ro-report .ro-negative {
+    color: #FF3030;
+}
+
+.ro-verdict {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Buy and sell conditions side by side */
+.ro-condition-groups {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ro-conditions {
+    flex: 1;
+    min-width: 200px;
+    padding: 5px;
+    border: 2px solid white;
+}
+
+.ro-conditions ul {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 20px;
+}
+
+.ro-join {
+    color: #d4af37;
+}
+
+/* Chart.js needs a box with a set height when maintainAspectRatio is off */
+.ro-chart {
+    position: relative;
+    height: 350px;
+    border: 2px solid white;
+}
+
+.ro-chart-message {
+    padding: 10px;
+    color: #c8b89a;
+    text-align: center;
+}
+
+/* Trades table: scrolls inside its box when there are many trades or the screen is narrow */
+.ro-table-wrapper {
+    max-height: 400px;
+    overflow: auto;
+    border: 2px solid white;
+}
+
+.ro-trades {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 18px;
+}
+
+.ro-trades th {
+    position: sticky;
+    top: 0;
+    padding: 4px 8px;
+    background-color: #1e1308;
+    color: #d4af37;
+    text-align: left;
+    border-bottom: 1px solid white;
+}
+
+.ro-trades td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #4a3a28;
+    white-space: nowrap;
+}
+
+.ro-trades .ro-number,
+.ro-trades th.ro-number {
+    text-align: right;
+}
+
+.ro-buy {
+    color: #00FF00;
+}
+
+.ro-sell {
+    color: #FF3030;
+}
+
+.ro-message {
+    text-align: center;
+}
+
+.ro-link {
+    color: #d4af37;
+    font-size: 20px;
+}

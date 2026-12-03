@@ -4,9 +4,19 @@ const ICON_BASE = "https://oldschool.runescape.wiki/images/";
 const itemIcon = document.getElementById("item-icon");
 const itemName = document.getElementById("item-name");
 const itemReport = document.getElementById("item-report");
-const reportData = JSON.parse(sessionStorage.getItem("sentReport"));
+const pageParams = new URLSearchParams(window.location.search);
 
-console.log(reportData);
+// the settings sent from the item page's Generate Report button
+let reportData = null;
+try {
+    reportData = JSON.parse(sessionStorage.getItem("sentReport"));
+}
+catch (error) {
+    console.error(error);
+}
+
+// the finished backtest, kept so save_report.js can save it
+let currentResult = null;
 
 function showError(message) {
     itemName.textContent = message;
@@ -21,13 +31,8 @@ async function fetchJson(url) {
     return response.json();
 }
 
-async function loadItem() {
-    const id = new URLSearchParams(window.location.search).get("id");
-    if (!id || !/^\d+$/.test(id)) {
-        showError("No item selected");
-        return;
-    }
-
+// fills in the item name and icon at the top of the page
+async function loadItem(id) {
     try {
         const items = await fetchJson(API_BASE + "/v1/osrs/mapping");
 
@@ -38,15 +43,13 @@ async function loadItem() {
         }
 
         itemName.textContent = item.name;
-        document.title = item.name;
+        document.title = item.name + " Report";
 
         if (item.icon) {
             itemIcon.src = ICON_BASE + encodeURIComponent(item.icon.replace(/ /g, "_"));
             itemIcon.alt = item.name;
             itemIcon.hidden = false;
         }
-
-        generateReport(item);
     }
     catch (error) {
         console.error(error);
@@ -54,24 +57,43 @@ async function loadItem() {
     }
 }
 
-function generateReport(item) {
-    if (!itemReport) return;
-    
-    const today = new Date();
-    const formattedDate = today.toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-    });
-    itemReport.innerHTML = `
-        <h2 style="text-align: center;">Report for ${itemName.textContent}</h2>
-        <p>Note: This is a placeholder report. Actual data and analysis will be included in future updates.</p>
-        <p>Report generated on: <strong>${formattedDate}</strong></p>
-    `;
+// runs the backtest with the settings from the item page and shows the report (report_out/)
+async function runReport(id) {
+    // opened without settings, e.g. from a bookmark or the homepage's Mini Reports
+    if (!reportData || reportData.itemId !== Number(id)) {
+        ReportOut.renderMessage(itemReport, "No report settings yet", [
+            "Choose a budget, a time window and buy and sell conditions on the item page, then click Generate Report.",
+        ], { href: "../individual_item/index.html?id=" + id, text: "Go to the item page" });
+        return;
+    }
+
+    ReportOut.renderMessage(itemReport, "Running backtest...", ["Downloading price history. This can take a few seconds."]);
+
+    try {
+        currentResult = await Backtest.runBacktest(reportData);
+        ReportOut.renderReport(currentResult, itemReport);
+        // there's a report to save now
+        document.getElementById("save-report-button").hidden = false;
+    }
+    catch (error) {
+        console.error(error);
+        // the engine's messages are written to be shown; bad settings list each problem
+        ReportOut.renderMessage(itemReport, "Couldn't run the backtest",
+            error.validationErrors || [error.message],
+            { href: "../individual_item/index.html?id=" + id, text: "Back to the item page" });
+    }
 }
 
 //only generate a new report when not viewing a saved one (?report= is handled in save_report.js)
-if (!new URLSearchParams(window.location.search).has("report"))
+if (!pageParams.has("report"))
 {
-    loadItem();
+    const id = pageParams.get("id");
+    if (!id || !/^\d+$/.test(id)) {
+        showError("No item selected");
+        ReportOut.renderMessage(itemReport, "No item selected", ["Open a report from an item's page."]);
+    }
+    else {
+        loadItem(id);
+        runReport(id);
+    }
 }
