@@ -88,17 +88,16 @@ body {
     text-align: center;
 }
 
-/* three columns with equal outer tracks: Best Deals stays centred on the page,
-   Mini Report sits in the right-hand track next to it */
+/* Best Deals on the left, Mini Report on the right, the pair centred on the page */
 .home-panels {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: flex;
+    justify-content: center;
     align-items: stretch;
     gap: 32px;
     margin-top: 40px;
 }
 
-.home-panels > .best-deals {
+.best-deals {
     grid-column: 2;
 }
 
@@ -261,11 +260,7 @@ body {
         flex-direction: column;
     }
     .home-panels {
-        grid-template-columns: 1fr;
-    }
-    .home-panels > .best-deals,
-    .home-panels > .mini-report {
-        grid-column: 1;
+        flex-direction: column;
     }
     .best-deals {
         width: 100%;
